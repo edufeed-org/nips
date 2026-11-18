@@ -13,11 +13,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install nak
+        # Resolve the latest tag through the release redirect (no GitHub API rate
+        # limit) and download the full build by its exact asset name. Since v0.21.2
+        # the release also ships nak-nodb-* assets, so a substring grep for
+        # "linux-amd64" returned two URLs and curl failed with exit 3 (same fix as
+        # edufeed/wikis).
         run: |
-          NAK_URL=$(curl -s https://api.github.com/repos/fiatjaf/nak/releases/latest \
-            | grep -o 'https://[^"]*linux-amd64')
-          curl -sL "$NAK_URL" -o /usr/local/bin/nak
+          NAK_TAG=$(curl -sIL -o /dev/null -w '%{url_effective}' \
+            https://github.com/fiatjaf/nak/releases/latest | sed 's|.*/tag/||')
+          curl -sfL "https://github.com/fiatjaf/nak/releases/download/${NAK_TAG}/nak-${NAK_TAG}-linux-amd64" \
+            -o /usr/local/bin/nak
           chmod +x /usr/local/bin/nak
+          nak --version
 
       - name: Install pandoc
         run: apt-get update && apt-get install -y pandoc
