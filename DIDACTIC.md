@@ -241,6 +241,25 @@ narrative sections plus rich classification across many didactic axes.
 | `description`| Summary (Zusammenfassung). Also duplicated into `content`.         |
 | `a` (isPartOf) | `["a", "30143:<pub>:<d>", "<relay>", "isPartOf"]` to parent Projekt. |
 
+### Rights and credit tags
+
+A Maßnahme's narrative is a text written by identifiable people, and catalogues
+that publish it often state a licence for that text. Both are carried with the
+[NIP-AMB][amb] property mappings, unchanged:
+
+| Tag                 | Notes                                                                 |
+|---------------------|-----------------------------------------------------------------------|
+| `license:id`        | Licence URI of the measure's text (e.g. `https://creativecommons.org/licenses/by-nc-sa/4.0/`), exactly as NIP-AMB `license`. At most once. |
+| `creator:*`         | Authors of the measure description, flattened as NIP-AMB `creator` (`creator:name`, `creator:type`, `creator:honorificPrefix`, `creator:affiliation:name`, `creator:affiliation:type`, `creator:id`). One run per person, anchored at `creator:name` (see *Arrays*). |
+| `contributor:*`     | Further credited people (mentors, reviewers, editors), same structure with the `contributor:` prefix. |
+| `p`                 | Creator/contributor with a Nostr identity, role `"creator"` / `"contributor"`, paired with the flattened run as in NIP-AMB. |
+
+All four are OPTIONAL. Producers SHOULD emit `license:id` whenever the source
+states a licence. A consumer MUST treat a measure without `license:id` as
+unlicensed (all rights reserved) and MUST NOT infer a licence from the parent
+Projekt. Search tools that filter learning resources by licence SHOULD apply
+the same filter to measures.
+
 ### Narrative section tags
 
 Each MAY appear at most once. The value is short text; long prose SHOULD be
