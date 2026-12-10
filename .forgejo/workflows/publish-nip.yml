@@ -78,3 +78,6 @@ jobs:
           # amb-relay, so the spec is what makes published data interpretable,
           # and the 30817 record is how the kind claim becomes discoverable.
           publish DIDACTIC "30143;Projekt" "30144;Maßnahme"
+
+          # NIP-WORKSHEET defines kind 30148. Publishing authorized by laoc on 2026-12-10.
+          publish WORKSHEET "30148;Arbeitsblatt"
