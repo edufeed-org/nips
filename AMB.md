@@ -183,6 +183,11 @@ The companion tag is an index and a relay hint; the `:id` tag stays authoritativ
     - `["hasPart:id", <uri>]`
     - `["hasPart:name", <name>]` (optional)
     - `["hasPart:type", <type>]` (optional)
+- `encoding` companion: when a file of an `encoding` entry is itself published as a Nostr event (for
+  example a worksheet, [NIP-WORKSHEET](WORKSHEET.md) `kind:30148`), the AMB event MAY point to it
+  with `["a", "<kind>:<pubkey>:<d>", <relay>, "encoding"]`. Like the concept companions it adds
+  nothing to the AMB object; it lets clients find the event and an app that opens it ([NIP-89](89.md)
+  handlers for its kind).
 
 #### Meta-Metadata:
 

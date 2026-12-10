@@ -9,6 +9,7 @@ This project defines a Nostr Implementation Possibility (NIP) for integrating th
 - `AMB.md` - NIP-AMB, the main specification (kind `30142`)
 - `VOCAB.md` - NIP-VOCAB, controlled vocabularies (kinds `39734`-`39739`)
 - `DIDACTIC.md` - NIP-DIDACTIC, funded projects and teaching measures (kinds `30143`, `30144`)
+- `WORKSHEET.md` - NIP-WORKSHEET, worksheets beside their AMB description (kind `30148`)
 - `BREAKING.md` - breaking changes to the edufeed NIPs (upstream deleted its copy; ours is kept)
 - `.forgejo/workflows/publish-nip.yml` - publishes these NIPs to Nostr as `kind:30817`
 
