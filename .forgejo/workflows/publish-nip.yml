@@ -37,7 +37,7 @@ jobs:
         env:
           NOSTR_SECRET_KEY: ${{ secrets.NOSTR_NSEC }}
         run: |
-          RELAYS="wss://relay.damus.io wss://nos.lol wss://relay.nostr.band wss://nip85.brainstorm.world wss://relay.edufeed.org"
+          RELAYS="wss://relay.damus.io wss://nip85.brainstorm.world wss://relay.edufeed.org"
 
           publish() {
             local file=$1; shift
